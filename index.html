@@ -1,0 +1,178 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Montador de Currículo</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        background:#f4f6f9;
+        padding:20px;
+    }
+
+    .container{
+        max-width:1000px;
+        margin:auto;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:20px;
+    }
+
+    .card{
+        background:white;
+        padding:20px;
+        border-radius:12px;
+        box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h1,h2{
+        color:#1f4e79;
+        margin-bottom:15px;
+    }
+
+    label{
+        display:block;
+        margin-top:12px;
+        font-weight:bold;
+    }
+
+    input, textarea{
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        border:1px solid #ccc;
+        border-radius:6px;
+    }
+
+    textarea{
+        resize:vertical;
+    }
+
+    button{
+        margin-top:20px;
+        background:#1f4e79;
+        color:white;
+        border:none;
+        padding:12px 20px;
+        border-radius:6px;
+        cursor:pointer;
+        font-size:16px;
+    }
+
+    button:hover{
+        background:#163956;
+    }
+
+    .curriculo{
+        line-height:1.6;
+    }
+
+    .curriculo h3{
+        color:#1f4e79;
+        margin-top:15px;
+    }
+
+    @media(max-width:768px){
+        .container{
+            grid-template-columns:1fr;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <h1>Montador de Currículo</h1>
+
+        <label>Nome Completo</label>
+        <input type="text" id="nome">
+
+        <label>E-mail</label>
+        <input type="email" id="email">
+
+        <label>Telefone</label>
+        <input type="text" id="telefone">
+
+        <label>Cidade</label>
+        <input type="text" id="cidade">
+
+        <label>Objetivo Profissional</label>
+        <textarea id="objetivo" rows="3"></textarea>
+
+        <label>Formação Acadêmica</label>
+        <textarea id="formacao" rows="4"></textarea>
+
+        <label>Experiência Profissional</label>
+        <textarea id="experiencia" rows="5"></textarea>
+
+        <label>Habilidades</label>
+        <textarea id="habilidades" rows="3"></textarea>
+
+        <label>Idiomas</label>
+        <textarea id="idiomas" rows="2"></textarea>
+
+        <button onclick="gerarCurriculo()">Gerar Currículo</button>
+    </div>
+
+    <div class="card">
+        <h2>Prévia do Currículo</h2>
+
+        <div id="resultado" class="curriculo">
+            <p>Preencha o formulário e clique em "Gerar Currículo".</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function gerarCurriculo() {
+
+    const nome = document.getElementById("nome").value;
+    const email = document.getElementById("email").value;
+    const telefone = document.getElementById("telefone").value;
+    const cidade = document.getElementById("cidade").value;
+    const objetivo = document.getElementById("objetivo").value;
+    const formacao = document.getElementById("formacao").value;
+    const experiencia = document.getElementById("experiencia").value;
+    const habilidades = document.getElementById("habilidades").value;
+    const idiomas = document.getElementById("idiomas").value;
+
+    document.getElementById("resultado").innerHTML = `
+        <h2>${nome}</h2>
+        <p><strong>E-mail:</strong> ${email}</p>
+        <p><strong>Telefone:</strong> ${telefone}</p>
+        <p><strong>Cidade:</strong> ${cidade}</p>
+
+        <h3>Objetivo Profissional</h3>
+        <p>${objetivo}</p>
+
+        <h3>Formação Acadêmica</h3>
+        <p>${formacao.replace(/\n/g, "<br>")}</p>
+
+        <h3>Experiência Profissional</h3>
+        <p>${experiencia.replace(/\n/g, "<br>")}</p>
+
+        <h3>Habilidades</h3>
+        <p>${habilidades.replace(/\n/g, "<br>")}</p>
+
+        <h3>Idiomas</h3>
+        <p>${idiomas.replace(/\n/g, "<br>")}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
+
